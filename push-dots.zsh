@@ -27,7 +27,6 @@ for file in $mirrorlist; do
 	cp -rvf $src $dest
 done
 
-
 # package list
 pkg query -e '%a = 0' %o > pkgls.txt
 
