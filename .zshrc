@@ -64,6 +64,9 @@ compdef doas=sudo
 # gcloud completion
 source /usr/local/google-cloud-sdk/completion.zsh.inc
 
+# awscli completion
+source /usr/local/bin/aws_zsh_completer.sh
+
 # Wayland
 export KITTY_ENABLE_WAYLAND=1
 export MOZ_ENABLE_WAYLAND=1
@@ -81,6 +84,9 @@ export GOBIN="$GOPATH/bin"
 # cargo
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
+# wine
+export WINEDEBUG=-all
+
 # $PS1
 PROMPT='┌─[%n@%m]-[%~]
 └──╼[$]> '
@@ -91,6 +97,7 @@ path=(
   "~/.local/bin"
   "~/.go/bin"
   "~/.cargo/bin"
+  "/usr/local/wine-proton/bin"
   $path
 )
 export PATH
@@ -123,7 +130,7 @@ alias history='fc -rl 1 | fzf --no-sort'
 alias sudo="doas"
 
 # SSH
-alias ssh="TERM=xterm-256color ssh"
+alias ssh="TERM=xterm-256color /usr/local/bin/ssh"
 # ssh-agent
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.sock" # ssh-agent
 
@@ -181,6 +188,15 @@ alias pscpu='ps auxf | sort -nr -k 3'
 # Package Management
 #
 if [ "$(uname)" = "FreeBSD" ]; then
+    export IGNORE_OSVERSION=false
+    export DEFAULT_ALWAYS_YES=true
+    export AUTOCLEAN=false
+    export AUTOREMOVE=true
+    export BACKUP_LIBRARIES=true
+    export DEVELOPER_MODE=true
+    export FETCH_TIMEOUT=5
+    export REPO_AUTOUPDATE=false
+    export WARN_SIZE_LIMIT=524288000
     alias pkgs="pkg search -o -Q repository"
     alias pkgin="doas pkg install"
     alias pkgrm="doas pkg autoremove && doas pkg remove"

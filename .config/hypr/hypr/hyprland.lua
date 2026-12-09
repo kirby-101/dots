@@ -304,8 +304,7 @@ hl.config({
 --
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("anytype") -- doppelt weil der zuerst in background geht
-    hl.exec_cmd("anytype", { workspace = "1 silent" })
+    hl.exec_cmd("~/.local/bin/anytype-lnxlab", { workspace = "1 silent" })
     hl.exec_cmd("dbus-launch firefox", { workspace = "2 silent" })
     hl.exec_cmd("~/.local/bin/tor-browser", { workspace = "4 silent" })
     hl.exec_cmd("emacs", { workspace = "4 silent" })
